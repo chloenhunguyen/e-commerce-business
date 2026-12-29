@@ -17,7 +17,6 @@ Therefore, this project will help to pull everything into one database so I can 
     * What did I spend, what did I get back, and what's my profit after cash back?
     * What records do I need at tax time? (highest priority) 
 
-
 ## The business workflow: 
 Reserve deal from buyers ──► Buy from retailer/vendors ──► Ship to buyer   ──► Buyer confirms   ──► ACH payout 
 
@@ -40,6 +39,14 @@ Reserve deal from buyers ──► Buy from retailer/vendors ──► Ship to b
 | Credit card statement (Chase Prime) | CSV | Charges matched to retailer orders, Order numbers, Amount |
 
 *Details on each file's columns and cleaning steps: docs/data-sources.md* 
+
+## File:
+
+| File | What it does |
+|---|---|
+| `schema.sql` | Creates all tables, a private `receipts` storage bucket, and the report views. Run once. |
+| `etl.py` | Reads the raw exports in `raw/`, cleans them, links them together, writes `clean/*.csv` + `clean/data_issues.csv`. |
+| `load.py` | Replaces all previously imported rows in Supabase with the fresh `clean/` files. Hand-entered rows are kept. |
 
 ## Key rules: 
 
