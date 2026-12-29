@@ -5,15 +5,15 @@ DB_URL = os.environ["DB_URL"].replace("postgresql://", "postgresql+psycopg2://",
 engine = create_engine(DB_URL)
 
 FILES = {   # staging table name : (file, delimiter)
-    "amz_business":   ("orders_from_20260101_to_20261224_20261224_2240.csv", ","),
-    "amz_personal":   ("amazon_personal_orders.csv", ","),
-    "bb_orders":      ("bestbuy_orders.csv", ","),
-    "bb_items":       ("bestbuy_order_items.csv", ","),
-    "chase":          ("Chase4596_Activity_2026.csv", ","),
-    "tracker_chloe":  ("tracker_data (chloeretailer).csv", ";"),
-    "tracker_nhu":    ("tracker_data (nguyenhuynhnhu).csv", ";"),
-    "pay_chloe":      ("BFMR-chloeretailer6863-payments-all.csv", ";"),
-    "pay_nhu":        ("BFMR-Nhu-payments-all.csv", ";"),
+    "amz_business":    ("amazon_business_orders.csv", ","),
+    "amz_personal":    ("amazon_personal_orders.csv", ","),
+    "bb_orders":       ("bestbuy_orders.csv", ","),
+    "bb_items":        ("bestbuy_order_items.csv", ","),
+    "card_statement":  ("card_statement.csv", ","),
+    "tracker_acct1":   ("buyer_tracker_acct1.csv", ";"),
+    "tracker_acct2":   ("buyer_tracker_acct2.csv", ";"),
+    "payments_acct1":  ("buyer_payments_acct1.csv", ";"),
+    "payments_acct2":  ("buyer_payments_acct2.csv", ";"),
 }
 
 def snake(c):
