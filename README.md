@@ -19,8 +19,85 @@ Therefore, this project will help to pull everything into one database so I can 
 
 
 ## The business workflow: 
-Reserve deal       ──► Buy from retailer     ──► Ship to buyer   ──► Buyer confirms   ──► ACH payout
-(buyers post deals)     (by credit card)        (tracking no.)       ("Processed")         ("Paid")
-                               │
-                               └──► Card cashback (estimated) = profit
+Reserve deal from buyers ──► Buy from retailer/vendors ──► Ship to buyer   ──► Buyer confirms   ──► ACH payout 
 
+  1. Reserve a deal on the buying group's site.
+  2. Order from a retailer (Amazon, Amazon Business, Best Buy), paid by credit card. (cashback = profit)
+  3. Ship to the buyer. Some Best Buy orders go straight to the buyer as scheduled drop-offs (identified by a DO- code instead of a carrier tracking number).
+  4. The buyer confirms receipt, and the order status becomes Processed.
+  5. The buyer pays by ACH a few days later, and the status becomes Paid.
+  6. The payout pays off the card. Cashback is the profit.
+
+## Data source    
+
+| Source | Format | What it provides |
+| --- | --- | --- |
+| Amazon Business order history | CSV | Order numbers, Items, Retail Prices, Tax |
+| Amazon personal order history | CSV | Order numbers, Items, Retail Prices, Tracking number |
+| Best Buy orders | PDF Receipts -> CSV | Order numbers, Items, Retail Prices, Tracking/Drop-off/Pick-up code |
+| Buying group tracker export (2 accounts) | CSV | Reservations, Tracking numbers, Payout Price, Status |
+| Buying group payment history (2 accounts) | CSV | Payout date, Items, Amount |
+| Credit card statement (Chase Prime) | CSV | Charges matched to retailer orders, Order numbers, Amount |
+
+*Details on each file's columns and cleaning steps: docs/data-sources.md* 
+
+## Key rules: 
+
+1. Cashback is estimated at a flat 5% for purchases on the Chase Prime and Amazon Amex cards. The rewards statement may be incomplete, so it isn't used as the source of truth.
+2. Other cards (used mainly at Best Buy) earn no 5% cashback. Their statements aren't imported; the card name is recorded on the purchase instead.
+3. One order can have many items and many tracking numbers. Items and shipments are stored separately from orders.
+4. Personal charges on the card statement that don't match an order are flagged, not deleted.
+
+Full list: docs/business-rules.md 
+
+## Database Overview 
+   _***Table names below are a working draft. Update them to match the live schema***_
+
+
+| **Table** | **Purpose** |
+| --- | --- |
+| `orders` | One row per retailer order (retailer, date, totals, card used) |
+| `order_items` | Products within each order (name, SKU/ASIN/UPC, qty, price) |
+| `reservations` | Buying group reservations and status (Processed / Paid) |
+| `payouts` | ACH payments received from the buying group |
+| `shipment` | Tracking numbers or drop-off codes linked to orders |
+
+_Note_: 
+Column-level data dictionary: docs/schema.md 
+Schema changes are tracked as SQL files in supabase/migrations/
+
+## Project structure
+
+```text
+order-tracker/
+├── README.md
+├── CHANGELOG.md
+├── docs/
+│   ├── data-sources.md
+│   ├── schema.md
+│   ├── business-rules.md
+│   ├── reconciliation.md
+│   ├── decisions.md
+│   └── devlog.md
+├── supabase/
+│   └── migrations/
+├── scripts/
+├── data/
+│   ├── raw/        # real exports — never committed
+│   └── sample/     # fake sample data for demos
+└── .gitignore
+```
+**Privacy:**
+Real order, payment, and card data is never committed to this repo. data/raw/ is listed in .gitignore. 
+Anything in data/sample/ is fabricated for demonstration.
+
+## Tech stack
+ * Database: Supabase (PostgreSQL)
+ * Data Prep: CSV exports, Py scripts for PDF parsing and Cleaning
+ * Project Tracking: GitHub
+
+
+## Author 
+Chloe Nguyen 
+Data Analytics Student - Northeastern University  | Dec 2026 
+Email: chloenguyen121220@gmail.com 
