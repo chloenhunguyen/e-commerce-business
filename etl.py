@@ -25,10 +25,10 @@ ET = ZoneInfo("America/New_York")
 
 # BFMR file names use different handles for the same account; map them to one id.
 ACCOUNT_ALIASES = {
-    "nhu": "nguyenhuynhnhu",
-    "nguyenhuynhnhu": "nguyenhuynhnhu",
-    "chloeretailer": "chloeretailer",
-    "chloeretailer6863": "chloeretailer",
+    "xxx": "xxxxxx",
+    "xxxxxx": "xxxxxxx",
+    "xxx": "xxx",
+    "xxx": "xxxx",
 }
 
 STATUS_MAP = {
