@@ -40,7 +40,7 @@ Reserve deal from buyers ──► Buy from retailer/vendors ──► Ship to b
 
 *Details on each file's columns and cleaning steps: docs/data-sources.md* 
 
-## File:
+## File Function:
 
 | File | What it does |
 |---|---|
@@ -58,16 +58,13 @@ Reserve deal from buyers ──► Buy from retailer/vendors ──► Ship to b
 Full list: docs/business-rules.md 
 
 ## Database Overview 
-   _***Table names below are a working draft. Update them to match the live schema***_
-
 
 | **Table** | **Purpose** |
 | --- | --- |
-| `orders` | One row per retailer order (retailer, date, totals, card used) |
-| `order_items` | Products within each order (name, SKU/ASIN/UPC, qty, price) |
-| `reservations` | Buying group reservations and status (Processed / Paid) |
-| `payouts` | ACH payments received from the buying group |
-| `shipment` | Tracking numbers or drop-off codes linked to orders |
+| `vendor_orders`, `vendor_order_items`, `order_payments`, `order_trackings` | what you bought, how you paid, which boxes |
+| `card_transactions` | Card statement; Amazon charges are auto-matched to orders by amount + date |
+| `cards`, `cashback_rules` | edit these by hand. Cashback is a flat estimate: 5% |
+| `buyer_reservations`, `buyer_payments` | what you sold and got paid by ACH payment |
 
 _Note_: 
 Column-level data dictionary: docs/schema.md 
@@ -97,6 +94,13 @@ order-tracker/
 **Privacy:**
 Real order, payment, and card data is never committed to this repo. data/raw/ is listed in .gitignore. 
 Anything in data/sample/ is fabricated for demonstration.
+
+## Monthly routine 
+1. Download **full** exports (not just the new month) into `raw/`, replacing the old ones:
+   Amazon order history (each Amazon login), Amazon Business order report, Best Buy CSVs,
+   both BFMR trackers, both BFMR payment exports, Chase statement CSV.
+2. **Don't open them in Excel first** – Excel turns long order/tracking numbers into `2,00015E+14` and they're gone.
+3. Run the two commands above. Then open `clean/data_issues.csv` (or the `data_issues` table).
 
 ## Tech stack
  * Database: Supabase (PostgreSQL)
