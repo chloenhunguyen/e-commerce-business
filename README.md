@@ -45,8 +45,10 @@ Reserve deal from buyers ──► Buy from retailer/vendors ──► Ship to b
 | File | What it does |
 |---|---|
 | `schema.sql` | Creates all tables, a private `receipts` storage bucket, and the report views. Run once. |
-| `etl.py` | Reads the raw exports in `raw/`, cleans them, links them together, writes `clean/*.csv` + `clean/data_issues.csv`. |
-| `load.py` | Replaces all previously imported rows in Supabase with the fresh `clean/` files. Hand-entered rows are kept. |
+| `etl.py` | Reads the raw exports, cleans them, links them together, writes `clean/*.csv` + `clean/data_issues.csv`. |
+| `load.py` | Replaces all previously imported rows in Supabase with the fresh `clean/` files. Hand-entered rows are kept.|
+| `pdf_to_csv.py` | Read BestBuy PDF Files receipts and pull out order number, date, etc into two CSV file (order and order items)|
+
 
 ## Key rules: 
 
